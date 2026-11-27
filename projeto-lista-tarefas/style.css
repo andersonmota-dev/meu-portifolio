@@ -1,0 +1,167 @@
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e2e8f0;
+    margin: 0;
+    padding: 30px 15px;
+
+}
+
+.container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+
+}
+h1 {
+    color:#1e293b;
+    text-align: center;
+    font-size: 28px;
+
+}
+p {
+    color: #475569;
+    font-size: 16px;
+
+}
+button {
+    padding: 10px 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25;
+
+}
+button:hover {
+    background: #1d4ed8;
+
+}
+#listaTarefas {
+    padding-left: 0;
+    list-style: none;
+
+}
+#listaTarefas li {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+.concluida {
+    text-decoration: line-through;
+    color: #94a3b8;
+
+}
+.resumo {
+    margin-top: 25px;
+    padding: 15px;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+#listaTarefas li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px;
+    padding: 12px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    transition: background-color 0.3s ease,border-left-color 0.3s;
+
+}
+
+#listaTarefas li span {
+    flex: 1;
+    transition: color 0.3s ease,text-decoration-color 0.3s ease;
+}
+
+#listaTarefas li button {
+    margin-left: auto;
+}
+#listaTarefas li:has(input:checked) {
+    background: #e0f2fe;
+    border-left: 4px solid #2563eb;
+    
+}
+#tarefainput {
+    padding: 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+
+}
+#tarefainput:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgbs(37, 99, 235, 0.3);
+
+}
+button {
+    transition: 0.25s ease;
+
+}
+button:hover {
+    background: #1d4ed8;
+    transform: translatey(-2px);
+
+}
+button:active {
+    transform: scale(0.95);
+}
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 12px;
+        box-sizing: border-box;
+
+        h1 {
+            font-size: 24px;
+            overflow-wrap: break-word;
+        }
+
+    }
+    .entrada-tarefa {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+
+    }
+    #tarefainput {
+        flex: 1;
+        min-width: 0;
+    }
+    .container { 
+     width: 100%;
+        max-width: 100%;
+        margin: 20px auto;
+        padding: 20px 12px;
+    }
+        h1 {
+            font-size: 20px;
+            text-align: center;
+            width: 100%
+            
+        }
+        #listaTarefas li  {
+            width: 100%;
+            min-width: 0;
+        }
+        #listaTarefas li span {
+            overflow-wrap: anywhere;
+        }
+}
