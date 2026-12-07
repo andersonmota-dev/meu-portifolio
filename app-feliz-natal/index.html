@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>feliz natal</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #064d2b, #0b7a3b);
+            color: white;
+            font-family: Arial,sans-serif;
+            text-align:center;
+            padding: 60px 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 42px;
+
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        .cartao {
+            background: #ffffff;
+            color: #14532d;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 35px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            
+
+        }
+        
+
+        .catao p {
+            color: #14532d;
+
+        }
+        .enfeites {
+            font-size: 30px;
+            letter-spacing: 8px;
+            margin-top: 20px;
+        }
+
+        .neve::before,
+        .neve::after {
+            content: "❄️";
+            position: fixed;
+            top: -30px;
+            font-size: 25px;
+            pointer-events: none;
+            animation: cair 6s linear infinite;
+
+        }
+
+        .neve::before {
+            left: 10%;
+        }
+
+        .neve::after {
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .neve {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            
+        }
+
+        .neve {
+             background-image:radial-gradient(white 2px,transparent 3px),
+            radial-gradient(white 2px,transparent 3px),
+            radial-gradient(white 2px,transparent 3px);
+            background-size: 150px 180px, 220px 250px, 300px 300px;
+            background-position: 20px 0, 100px 50px, 200px 100px;
+            animation: nevar 8s linear infinite;
+            
+        }
+
+        @keyframes nevar {
+            from{
+                background-position: 20px 0, 100px 50px, 200px 100px;
+
+            }
+
+            to {
+                background-position: 20px 500px, 100px 550px, 200px 600px;
+            }
+        }
+
+        @keyframes cair {
+            from{
+                tansform: translatey(-30px);
+            }
+            to {
+                transform: translatey(100vh);
+            }
+        }
+
+        .luzes {
+            text-align: center;
+            font-size: 25px;
+            letter-spacing: 5px;
+            padding: 15px;
+            animation: piscar 0.5s infinite alternate;
+        }
+
+        @keyframes piscar {
+            from {
+                opacity: 1;
+            
+            }
+            to {
+                opacity: 0.4;
+                
+            }
+        }
+
+        #alternarLuzes {
+            background-color: #168a36;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+
+         }
+        
+        #alternarLuzes.desligado {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="neve"></div>
+
+     <div class="luzes" id="luzes">
+        🔴🟡🟢🔵🔴🟡🟢🔵
+     </div>
+
+     <button id="alternarLuzes">Desligar luzes</button>
+
+    <div class="cartao">
+        <h1>feliz natal!</h1>
+        <p>que seu natal seja cheio de alegria e amor.</p>
+
+        <p>boas festas!</p>
+        <p class="enfeites">🎄✨🎁✨🎄</P>
+
+        <p>"abracos do seu amigo anderson"!</p>
+
+        
+    </div>
+       
+    <audio id="musicaNatal" src="natal.Mp3.mp3" loop></audio>
+
+    <button id="botaoMusica">🎵 tocar música</button>
+    <script>
+        const botao = document.getElementById('alternarLuzes');
+
+        const luzes = document.getElementById('luzes')
+
+        let luzesLigadas = true;
+
+        botao.addEventListener('click', ()=> {
+
+            luzesLigadas = !luzesLigadas;
+
+         if   (luzesLigadas) { 
+              luzes.style.animationPlayState = 'none';
+              void luzes.offsetwidth;
+              luzes.style.animation = 'piscar 0.5s infinite alternate';
+              
+
+            botao.textContent = 'Desligar luzes';
+
+            botao.classList.remove('desligado');
+
+         }  else {
+            luzes.style.animation = 'none';
+
+            botao.classList.add('desligado');
+
+            botao.textContent = 'ligar luzes';
+             }
+         
+        });
+          
+        const musicaNatal = document.getElementById("musicaNatal");
+
+        const botaoMusica = document.getElementById("botaoMusica");
+
+        botaoMusica.addEventListener("click",function() {
+              
+            if (musicaNatal.paused) {
+
+                musicaNatal.play();
+
+                botaoMusica.textContent = "⏸️ pausar musica";
+
+             } else { 
+                
+                musicaNatal. pause();
+
+                botaoMusica.textContent = "🎵 tocar musica";
+            }
+
+        });
+    </script>
+    
+ 
+</body>
+</html>
