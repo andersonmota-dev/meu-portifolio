@@ -72,6 +72,11 @@ button:hover {
     background: #eff6ff;
     border-radius: 10px;
 }
+
+body.escuro .resumo {
+    background: #252525;
+    color: white;
+}
 #listaTarefas li {
     display: flex;
     align-items: center;
@@ -164,4 +169,33 @@ button:active {
         #listaTarefas li span {
             overflow-wrap: anywhere;
         }
+}
+body.escuro {
+    background: #121212;
+    color: white;
+}
+
+body.escuro .container{
+    background: #252525;
+    color: white;
+}
+
+body.escuro input{
+    background: #333;
+    color: white;
+    border-color: #555;
+
+}
+
+body.escuro li{
+    background: #333;
+    color: white;
+}
+
+body.escuro p {
+    color: #e2e8f0;
+}
+
+body.escuro h1 {
+    color:#60a5fa;
 }

@@ -102,3 +102,19 @@ if (confirm("Deseja apagar todas as tarefas?")) {
     });
  }
  carregarTarefas();
+
+ const temaBtn = document.getElementById("temaBtn");
+
+ temaBtn.addEventListener("click", function() {
+    
+    document.body.classList.toggle("escuro");
+
+  if (document.body.classList.contains("escuro")) {
+
+    temaBtn.textContent = "Modo claro";
+
+ } else { temaBtn.textContent = "Modo escuro";
+
+  }
+
+ });
